@@ -92,4 +92,4 @@ window.renderReport=()=>{const total=bookings.length,dp=bookings.filter(x=>x.sta
 window.exportCSV=()=>{const rows=[['Nama','WhatsApp','Paket','Tanggal','Lokasi','Status','Catatan'],...bookings.map(b=>[b.name,b.phone,b.package,b.date,b.location,b.status,b.note])];const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-booking-jallo-project.csv';a.click();URL.revokeObjectURL(a.href);};
 // Public catalog loads from Supabase without requiring a login.
 loadCatalog().catch(e=>{console.error(e);const grid=$('packageGrid');if(grid)grid.innerHTML='<p class="notice">Katalog belum dapat dimuat dari server. Periksa koneksi internet atau konfigurasi Supabase.</p>';});
-</script></body></html>
+</script></body></html> 
