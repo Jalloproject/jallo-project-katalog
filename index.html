@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf8">
+<title>JALLO.PROJECT | Katalog Dekorasi</title>
+
+<style>
+:root {
+  --pink:#e9c9c9;
+  --gold:#b69a70;
+  --cream:#fffaf8;
+  --dark:#393331;
+  --muted:#817671;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:1px solid #eee3df;
+}
+.logo {
+  font:normal 29px Georgia,serif;
+  letter-spacing:4px;
+}
+.tagline {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:9px;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:17px 8px;
+  border-bottom:1px solid #eee3df;
+}
+nav a {
+  text-decoration:none;
+  color:#655b56;
+  font-size:12px;
+}
+.hero {
+  text-align:center;
+  padding:65px 20px 55px;
+}
+.hero small {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:10px;
+}
+.hero h1 {
+  font:normal 38px Georgia,serif;
+  line-height:1.3;
+  margin:20px auto;
+}
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:390px;
+  margin:auto;
+}
+.section {
+  max-width:1100px;
+  margin:auto;
+  padding:25px 18px 55px;
+}
+.heading {
+  text-align:center;
+  margin-bottom:28px;
+}
+.heading h2 {
+  font:normal 29px Georgia,serif;
+}
+.heading p {
+  color:var(--muted);
+  font-size:12px;
+}
+.categories {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:28px;
+}
+.categories button {
+  background:transparent;
+  border:1px solid #dfcfca;
+  padding:10px 16px;
+  border-radius:30px;
+  color:#655b56;
+  font-size:11px;
+}
+.categories button.active {
+  background:var(--pink);
+  border-color:var(--pink);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.card {min-width:0}
+.photo {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:#eee;
+  display:block;
+}
+.card h3 {
+  font:normal 19px Georgia,serif;
+  margin:12px 0 5px;
+}
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:0;
+}
+.card-actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  margin-top:12px;
+}
+.small-btn {
+  border:1px solid var(--gold);
+  background:transparent;
+  color:#806a4d;
+  padding:8px 10px;
+  font-size:10px;
+  border-radius:3px;
+}
+.small-btn:active {background:var(--pink)}
+.detail {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:var(--cream);
+  z-index:5;
+  overflow:auto;
+  padding:20px;
+}
+.detail.show {display:block}
+.detail-inner {
+  max-width:750px;
+  margin:auto;
+}
+.close {
+  background:none;
+  border:0;
+  font-size:24px;
+  padding:8px;
+}
+.detail h2 {
+  font:normal 30px Georgia,serif;
+}
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+.gallery img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  cursor:pointer;
+}
+.wa {
+  display:inline-block;
+  background:var(--gold);
+  color:white;
+  padding:15px 22px;
+  text-decoration:none;
+  font-size:12px;
+  margin:20px 0;
+  border-radius:3px;
+}
+.compare-box {
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:4;
+  padding:15px;
+  background:white;
+  border-top:1px solid #eee3df;
+  box-shadow:0 -3px 15px #00000012;
+  text-align:center;
+}
+.compare-box.show {display:block}
+.compare-box button {
+  background:var(--gold);
+  border:0;
+  color:white;
+  padding:11px 20px;
+}
+#comparison {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:8;
+  overflow:auto;
+  background:var(--cream);
+  padding:20px;
+}
+#comparison.show {display:block}
+.compare-content {
+  max-width:800px;
+  margin:auto;
+}
+.compare-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.compare-grid img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+footer {
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid #eee3df;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+@media(min-width:700px) {
+  .grid {grid-template-columns:repeat(3,1fr);gap:25px}
+  .hero h1 {font-size:52px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JALLO.PROJECT</div>
+  <div class="tagline">DEKORASI • SEWA • MOMEN ISTIMEWA</div>
+</header>
+
+<nav>
+  <a href="#beranda">BERANDA</a>
+  <a href="#koleksi">KOLEKSI</a>
+  <a href="#kontak">KONTAK</a>
+</nav>
+
+<section class="hero" id="beranda">
+  <small>SENI DALAM SETIAP PERAYAAN</small>
+  <h1>Setiap Detail,<br>Terangkai Indah.</h1>
+  <p>
+    Temukan inspirasi dekorasi istimewa untuk
+    setiap momen berharga Anda bersama
+    JALLO.PROJECT.
+  </p>
+</section>
+
+<section class="section" id="koleksi">
+  <div class="heading">
+    <h2>Koleksi Dekorasi Kami</h2>
+    <p>Pilih dan bandingkan koleksi favorit Anda.</p>
+  </div>
+
+  <div class="categories">
+    <button class="active" onclick="filter('Semua',this)">Semua</button>
+    <button onclick="filter('Pernikahan',this)">Pernikahan</button>
+    <button onclick="filter('Lamaran',this)">Lamaran</button>
+    <button onclick="filter('Aqiqah',this)">Aqiqah</button>
+    <button onclick="filter('Ulang Tahun',this)">Ulang Tahun</button>
+  </div>
+
+  <div class="grid" id="products">
+
+    <div class="card" data-category="Pernikahan">
+      <img class="photo"
+      src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700"
+      alt="Contoh dekorasi pernikahan">
+      <h3>Paket Silver</h3>
+      <p>Dekorasi Pernikahan</p>
+      <div class="card-actions">
+        <button class="small-btn"
+        onclick="openDetail('Paket Silver','Pernikahan')">
+        Lihat koleksi
+        </button>
+        <label style="font-size:10px">
+          <input type="checkbox" class="compare"
+          value="Paket Silver"> Bandingkan
+        </label>
+      </div>
+    </div>
+
+    <div class="card" data-category="Pernikahan">
+      <img class="photo"
+      src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700"
+      alt="Contoh dekorasi pernikahan">
+      <h3>Paket Gold</h3>
+      <p>Dekorasi Pernikahan</p>
+      <div class="card-actions">
+        <button class="small-btn"
+        onclick="openDetail('Paket Gold','Pernikahan')">
+        Lihat koleksi
+        </button>
+        <label style="font-size:10px">
+          <input type="checkbox" class="compare"
+          value="Paket Gold"> Bandingkan
+        </label>
+      </div>
+    </div>
+
+    <div class="card" data-category="Lamaran">
+      <img class="photo"
+      src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700"
+      alt="Contoh dekorasi lamaran">
+      <h3>Paket Lamaran</h3>
+      <p>Dekorasi Lamaran</p>
+      <div class="card-actions">
+        <button class="small-btn"
+        onclick="openDetail('Paket Lamaran','Lamaran')">
+        Lihat koleksi
+        </button>
+        <label style="font-size:10px">
+          <input type="checkbox" class="compare"
+          value="Paket Lamaran"> Bandingkan
+        </label>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="detail" id="detail">
+  <div class="detail-inner">
+    <button class="close" onclick="closeDetail()">← Kembali</button>
+    <h2 id="detailTitle"></h2>
+    <p class="description" id="detailDesc"></p>
+    <div class="gallery" id="gallery"></div>
+    <a class="wa" id="wa" href="#" target="_blank">
+      TANYAKAN PAKET INI MELALUI WHATSAPP
+    </a>
+  </div>
+</div>
+
+<div class="compare-box" id="compareBox">
+  <span id="compareCount">0 paket dipilih</span><br><br>
+  <button onclick="comparePackages()">Bandingkan Pilihan</button>
+</div>
+
+<div id="comparison">
+  <div class="compare-content">
+    <button class="close"
+    onclick="closeCompare()">← Kembali ke koleksi</button>
+    <h2 style="font:normal 28px Georgia,serif">
+      Perbandingan Paket
+    </h2>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+</div>
+
+<footer id="kontak">
+  <strong>JALLO.PROJECT</strong><br>
+  DEKORASI • SEWA • MOMEN ISTIMEWA<br>
+  Setiap detail memiliki arti.
+</footer>
+
+<script>
+const demoPhotos = {
+  "Paket Silver": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800",
+    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800",
+    "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=800",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800"
+  ],
+  "Paket Gold": [
+    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800"
+  ],
+  "Paket Lamaran": [
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800"
+  ]
+};
+
+function filter(category,button) {
+  document.querySelectorAll('.categories button')
+  .forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display =
+      category==='Semua' ||
+      card.dataset.category===category
+      ? 'block':'none';
+  });
+}
+
+function openDetail(name,category) {
+  document.getElementById('detailTitle').textContent=name;
+  document.getElementById('detailDesc').textContent=
+    'Koleksi '+category+' dari JALLO.PROJECT.';
+
+  const gallery=document.getElementById('gallery');
+  gallery.innerHTML='';
+
+  (demoPhotos[name]||[]).forEach(url=>{
+    const img=document.createElement('img');
+    img.src=url;
+    img.alt=name;
+    gallery.appendChild(img);
+  });
+
+  document.getElementById('wa').href=
+    'https://wa.me/6281234567890?text='+
+    encodeURIComponent('Halo JALLO.PROJECT, saya tertarik dengan '+name);
+
+  document.getElementById('detail').classList.add('show');
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('show');
+}
+
+function selectedPackages() {
+  return [...document.querySelectorAll('.compare:checked')]
+    .map(item=>item.value);
+}
+
+document.querySelectorAll('.compare').forEach(item=>{
+  item.addEventListener('change',()=>{
+    const selected=selectedPackages();
+    document.getElementById('compareCount').textContent=
+      selected.length+' paket dipilih';
+    document.getElementById('compareBox').classList.toggle(
+      'show',selected.length>0
+    );
+  });
+});
+
+function comparePackages() {
+  const selected=selectedPackages();
+
+  if(selected.length<2) {
+    alert('Pilih minimal dua paket untuk dibandingkan.');
+    return;
+  }
+  if(selected.length>3) {
+    alert('Pilih maksimal tiga paket sekaligus.');
+    return;
+  }
+
+  const grid=document.getElementById('compareGrid');
+  grid.innerHTML='';
+
+  selected.forEach(name=>{
+    const card=document.createElement('div');
+    const title=document.createElement('h3');
+    title.textContent=name;
+    card.appendChild(title);
+
+    const photo=(demoPhotos[name]||[])[0];
+    if(photo) {
+      const img=document.createElement('img');
+      img.src=photo;
+      img.alt=name;
+      card.appendChild(img);
+    }
+    grid.appendChild(card);
+  });
+
+  document.getElementById('comparison').classList.add('show');
+}
+
+function closeCompare() {
+  document.getElementById('comparison').classList.remove('show');
+}
+</script>
+
+</body>
+</html>
