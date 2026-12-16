@@ -1,0 +1,14 @@
+
+{
+  "name": "JALLO.PROJECT Katalog",
+  "short_name": "JALLO",
+  "description": "Katalog digital dekorasi JALLO.PROJECT",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf8",
+  "theme_color": "#fffaf8",
+  "icons": []
+}
